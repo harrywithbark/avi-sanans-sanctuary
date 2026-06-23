@@ -1,35 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
+import type { Metadata } from "next";
 import { SectionShell } from "@/components/SectionShell";
 import { PlaceholderFrame } from "@/components/PlaceholderFrame";
 import { ValuePillars } from "@/components/ValuePillars";
 import { LuxuryPreviewSlider } from "@/components/LuxuryPreviewSlider";
 import { Reveal } from "@/components/Reveal";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Avi Sanan — Strategic Asset Marketing · Lower Mainland Luxury Real Estate" },
-      {
-        name: "description",
-        content:
-          "Boutique luxury real estate advisory for Vancouver, West Vancouver and the Lower Mainland. Strategic asset marketing engineered through analytics, executed with discretion.",
-      },
-      { property: "og:title", content: "Avi Sanan — Strategic Asset Marketing" },
-      {
-        property: "og:description",
-        content: "Vancouver luxury real estate engineered with data, executed with discretion.",
-      },
-    ],
-  }),
-  component: HomePage,
-});
+export const metadata: Metadata = {
+  title: "Avi Sanan — Strategic Asset Marketing · Lower Mainland Luxury Real Estate",
+  description:
+    "Boutique luxury real estate advisory for Vancouver, West Vancouver and the Lower Mainland. Strategic asset marketing engineered through analytics, executed with discretion.",
+  openGraph: {
+    title: "Avi Sanan — Strategic Asset Marketing",
+    description: "Vancouver luxury real estate engineered with data, executed with discretion.",
+  },
+};
 
-function HomePage() {
+export default function HomePage() {
   return (
     <>
-      {/* HERO */}
       <div className="relative min-h-[calc(100vh-80px)] overflow-hidden hero-ambient">
-        {/* Ambient orbs */}
         <div className="hero-orb-gold" style={{ top: "10%", right: "15%" }} />
         <div className="hero-orb-navy" style={{ bottom: "20%", left: "10%" }} />
 
@@ -46,15 +35,14 @@ function HomePage() {
                   className="font-serif text-[#FDFCFB] leading-[1.05] font-normal"
                   style={{ fontSize: "clamp(2.5rem, 6vw, 4.75rem)" }}
                 >
-                  Strategic Asset{" "}
-                  <em className="italic font-normal text-[#C5A267]">Marketing.</em>{" "}
+                  Strategic Asset <em className="italic font-normal text-[#C5A267]">Marketing.</em>{" "}
                   Data-Driven Execution.
                 </h1>
               </Reveal>
               <Reveal delay={240}>
                 <p className="text-sm md:text-base text-[#FDFCFB]/70 font-sans leading-relaxed max-w-[58ch]">
-                  A degree in Commerce and advanced marketing analytics means your home's
-                  presentation isn't left to guesswork. We combine algorithmic demographic
+                  A degree in Commerce and advanced marketing analytics means your home&apos;s
+                  presentation isn&apos;t left to guesswork. We combine algorithmic demographic
                   targeting with flawless visual staging to put your property in front of
                   high-net-worth buyer pools looking to deploy capital in the Lower Mainland.
                 </p>
@@ -67,11 +55,11 @@ function HomePage() {
             </div>
 
             <div className="lg:col-span-5 relative">
-              {/* Subtle accent glow behind frame */}
               <div
                 className="absolute inset-0 opacity-60"
                 style={{
-                  background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(197,162,103,0.06), transparent 60%)"
+                  background:
+                    "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(197,162,103,0.06), transparent 60%)",
                 }}
               />
               <div className="w-full aspect-[4/5] md:max-w-[480px] mx-auto lg:ml-auto relative">
@@ -88,20 +76,16 @@ function HomePage() {
           </div>
         </SectionShell>
 
-        {/* Bottom fade gradient */}
         <div
           className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none z-10"
           style={{ background: "linear-gradient(to top, #060B13, transparent)" }}
         />
       </div>
 
-      {/* VALUE PILLARS */}
       <SectionShell bg="muted">
         <div className="space-y-12">
           <div className="max-w-2xl space-y-4">
-            <p className="text-[10px] tracking-[0.32em] uppercase text-[#C5A267]">
-              The Advisory
-            </p>
+            <p className="text-[10px] tracking-[0.32em] uppercase text-[#C5A267]">The Advisory</p>
             <h2 className="font-serif text-3xl md:text-5xl text-[#FDFCFB] leading-tight">
               Three pillars of an institutional-grade practice.
             </h2>
@@ -110,7 +94,6 @@ function HomePage() {
         </div>
       </SectionShell>
 
-      {/* PREVIEW */}
       <SectionShell>
         <LuxuryPreviewSlider />
       </SectionShell>

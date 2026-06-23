@@ -1,12 +1,18 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const isActive = (to: string) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -25,7 +31,7 @@ export function Navbar() {
       )}
     >
       <div className="max-w-[1440px] mx-auto h-20 px-4 sm:px-6 lg:px-16 flex items-center justify-between gap-6">
-        <Link to="/" className="flex flex-col leading-none group" aria-label="Avi Sanan home">
+        <Link href="/" className="flex flex-col leading-none group" aria-label="Avi Sanan home">
           <span className="font-serif text-xl md:text-2xl tracking-[0.18em] text-[#FDFCFB] group-hover:text-[#C5A267] transition-colors">
             AVI SANAN
           </span>
@@ -38,10 +44,13 @@ export function Navbar() {
           {SITE.nav.map((item) => (
             <Link
               key={item.to}
-              to={item.to}
-              className="story-gold text-[11px] tracking-[0.26em] uppercase text-[#FDFCFB]/75 hover:text-[#C5A267] transition-colors"
-              activeProps={{ className: "text-[#C5A267] border-b border-[#C5A267] pb-1" }}
-              activeOptions={{ exact: item.to === "/" }}
+              href={item.to}
+              className={
+                "story-gold text-[11px] tracking-[0.26em] uppercase transition-colors " +
+                (isActive(item.to)
+                  ? "text-[#C5A267] border-b border-[#C5A267] pb-1"
+                  : "text-[#FDFCFB]/75 hover:text-[#C5A267]")
+              }
             >
               {item.label}
             </Link>
@@ -75,20 +84,17 @@ export function Navbar() {
           {SITE.nav.map((item) => (
             <Link
               key={item.to}
-              to={item.to}
+              href={item.to}
               onClick={() => setOpen(false)}
-              className="text-sm tracking-[0.22em] uppercase text-[#FDFCFB]/80 py-3 border-b border-[#C5A267]/10 hover:text-[#C5A267] transition-colors"
-              activeProps={{ className: "text-[#C5A267]" }}
-              activeOptions={{ exact: item.to === "/" }}
+              className={
+                "text-sm tracking-[0.22em] uppercase py-3 border-b border-[#C5A267]/10 transition-colors " +
+                (isActive(item.to) ? "text-[#C5A267]" : "text-[#FDFCFB]/80 hover:text-[#C5A267]")
+              }
             >
               {item.label}
             </Link>
           ))}
-          <a
-            href={SITE.phoneHref}
-            className="mt-4 cta-navy"
-            onClick={() => setOpen(false)}
-          >
+          <a href={SITE.phoneHref} className="mt-4 cta-navy" onClick={() => setOpen(false)}>
             Call {SITE.phone}
           </a>
         </nav>

@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -70,8 +72,7 @@ export function LuxuryPreviewSlider() {
           <span
             key={i}
             className={
-              "h-px w-8 transition-colors " +
-              (i === selected ? "bg-[#C5A267]" : "bg-[#0A1221]/20")
+              "h-px w-8 transition-colors " + (i === selected ? "bg-[#C5A267]" : "bg-[#0A1221]/20")
             }
           />
         ))}

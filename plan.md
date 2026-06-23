@@ -2,7 +2,7 @@
 
 Shift the Avi Sanan flagship from muted ivory to a saturated midnight palette across all 6 routes, tint the footer with visible navy→gold gradient depth, and layer in smoother seamless animations.
 
-## 1. Palette swap (src/styles.css)
+## 1. Palette swap (src/app/globals.css)
 
 Replace current tokens with the Velvet Vault register — applied site-wide so every route inherits the new boldness, no per-component overrides needed.
 
@@ -30,7 +30,7 @@ Listings split-panel keeps the new dark base; map canvas surface becomes `#0A122
 - Bottom legal strip: separated by another hairline, ivory/40 text
 - Replaces current flat-navy footer with a tinted, layered glass surface
 
-## 3. Hero + sections (src/routes/index.tsx, components/Hero pieces)
+## 3. Hero + sections (src/app/page.tsx, components/Hero pieces)
 
 - Hero canvas becomes midnight vault with the prototype's grid: 7/5 split, gold eyebrow, serif headline with italic gold phrase "Marketing.", body copy ivory/70
 - Right-side monolith: `bg-gradient-to-br from-[#121A2A] to-[#0A1221]`, gold radial-dot parallax grid at 10% opacity, sparkle SVG soft-pulsing, gold hairline frame that tightens on hover
@@ -38,18 +38,18 @@ Listings split-panel keeps the new dark base; map canvas surface becomes `#0A122
 - Value pillars, listing preview slider, accreditation ribbon: re-tinted to dark surface with gold dividers; marquee stays
 - About / Buy / Sell / Contact: section shells already centralized — palette inheritance handles them; verify form inputs use `bg-[#0A1221]` with gold underline focus state and crimson error underline
 
-## 4. Motion layer (new: src/components/Reveal.tsx + styles.css keyframes)
+## 4. Motion layer (src/components/Reveal.tsx + globals.css keyframes)
 
 Single seamless system, no per-page wiring:
 
 - `<Reveal>` wrapper: IntersectionObserver-driven, applies `opacity-0 translate-y-6` → `opacity-100 translate-y-0` with `cubic-bezier(0.16,1,0.3,1)` over 700ms, supports `delay` prop for stagger
 - Apply to: hero blocks, section headings, value pillars, listing cards, footer columns
-- New keyframes in styles.css:
+- New keyframes in globals.css:
   - `hairline-draw`: scaleX 0 → 1 from left origin, 900ms — used on gold dividers
   - `soft-pulse`: opacity 0.6 ↔ 1 over 3s — already exists, keep for pins/sparkle
   - `marquee`: keep
 - CTAs: add `.cta-magnetic` utility — `transition-all 500ms`, `hover:-translate-y-1`, gold blur halo via `::before`
-- Route transitions: wrap `<Outlet />` in `__root.tsx` with a keyed fade (200ms opacity dip on pathname change) for seamless tab switching
+- Route transitions: wrap page content in `src/app/template.tsx` with a keyed fade for seamless tab switching
 - Nav links: story-link underline in gold; active route gets persistent gold underline
 
 ## 5. Navbar tint
@@ -60,9 +60,9 @@ Single seamless system, no per-page wiring:
 
 ## Technical details
 
-- All color edits centralized in `src/styles.css` `@theme inline` block so Tailwind classes (`bg-background`, `text-foreground`, `text-accent`, `border-border`) automatically reflect the new palette across every component already wired to tokens
+- All color edits centralized in `src/app/globals.css` `@theme inline` block so Tailwind classes (`bg-background`, `text-foreground`, `text-accent`, `border-border`) automatically reflect the new palette across every component already wired to tokens
 - `Reveal.tsx` is client-only (uses IntersectionObserver in `useEffect`) — safe under SSR with `opacity-0` initial state
-- Route fade lives in `__root.tsx` via `useLocation()` + key on a wrapper div; no router config change needed
+- Route fade lives in `src/app/template.tsx` for pathname changes
 - No new dependencies; no schema or backend changes
 - Tailwind v4 conventions preserved: new utilities (`cta-magnetic`, `hairline`) added via `@utility`; new keyframes via `@theme` with `--animate-*` tokens
 

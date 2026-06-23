@@ -20,7 +20,10 @@ export function ListingCard({
   onSelect?: () => void;
   selected?: boolean;
 }) {
-  const cta = variant === "active" ? "Request Private Viewing Arrangement" : "Analyze Market Transaction Data";
+  const cta =
+    variant === "active"
+      ? "Request Private Viewing Arrangement"
+      : "Analyze Market Transaction Data";
   const tag = variant === "active" ? (listing.status ?? "ACTIVE COLLECTION") : "PAST TRANSACTION";
 
   return (
@@ -48,13 +51,9 @@ export function ListingCard({
           <h3 className="font-sans text-[11px] tracking-[0.24em] uppercase text-[#FDFCFB]">
             {listing.location}
           </h3>
-          <span className="text-[9px] tracking-[0.28em] uppercase text-[#C5A267]">
-            {tag}
-          </span>
+          <span className="text-[9px] tracking-[0.28em] uppercase text-[#C5A267]">{tag}</span>
         </div>
-        <p className="text-xs md:text-sm font-light text-[#FDFCFB]/70">
-          {listing.attributes}
-        </p>
+        <p className="text-xs md:text-sm font-light text-[#FDFCFB]/70">{listing.attributes}</p>
         <p className="font-serif italic text-base text-[#FDFCFB]">Price Upon Request</p>
         <button type="button" className="cta-navy w-full" aria-label={cta}>
           {cta}

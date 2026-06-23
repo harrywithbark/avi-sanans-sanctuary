@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 
 export function VancouverClock() {
@@ -13,7 +15,7 @@ export function VancouverClock() {
         <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
       </span>
       <span>
-        Avi's Desk is Active · Vancouver{" "}
+        Avi&apos;s Desk is Active · Vancouver{" "}
         <span className="text-[#FDFCFB] font-medium tabular-nums">{time}</span>
       </span>
     </div>

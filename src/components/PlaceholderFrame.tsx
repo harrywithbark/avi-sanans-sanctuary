@@ -43,7 +43,10 @@ export function PlaceholderFrame({
       {/* corner hairline frame */}
       <div className="absolute inset-3 border border-[#C5A267]/15 transition-all duration-700 group-hover:inset-1 group-hover:border-[#C5A267]/45 pointer-events-none" />
       {/* bottom gold glow */}
-      <div className="absolute inset-x-0 bottom-0 h-32 pointer-events-none" style={{ background: "linear-gradient(to top, rgba(197,162,103,0.12), transparent)" }} />
+      <div
+        className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
+        style={{ background: "linear-gradient(to top, rgba(197,162,103,0.12), transparent)" }}
+      />
 
       <div className="relative w-10 h-10 mb-6 flex items-center justify-center animate-soft-pulse">
         <svg viewBox="0 0 24 24" fill="none" className="w-9 h-9" aria-hidden="true">
